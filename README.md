@@ -41,13 +41,3 @@ npm run lint
 # Build for production
 npm run build
 ```
-
----
-
-## Connect
-
-- **Live Portfolio**: [https://rev0nix.github.io/portfolio/](https://rev0nix.github.io/portfolio/)
-- **GitHub**: [github.com/Rev0nix](https://github.com/Rev0nix)
-- **LinkedIn**: [linkedin.com/in/revanth-hm-939476331](https://www.linkedin.com/in/revanth-hm-939476331/)
-- **Instagram**: [@revanth_hm_gowda](https://www.instagram.com/revanth_hm_gowda/) · Creative: [@rev_lyrics_73](https://www.instagram.com/rev_lyrics_73/)
-- **Email**: [revanthhmgowda@gmail.com](mailto:revanthhmgowda@gmail.com)
