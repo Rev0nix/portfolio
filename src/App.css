@@ -1,5 +1,5 @@
 /* =========================================
-   SHARED SECTION LAYOUT & DESIGN PRIMITIVES
+   ANIME HUD & MANGA PANEL PRIMITIVES
 ========================================= */
 
 .portfolio-main {
@@ -9,14 +9,16 @@
 
 .section-shell {
   position: relative;
-  padding: 112px 6vw;
-  border-top: 1px solid var(--border-subtle);
+  padding: 108px 6vw;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
   overflow: hidden;
 }
 
 .section-inner {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  max-width: 1320px;
+  max-width: 1340px;
   margin: 0 auto;
 }
 
@@ -25,26 +27,28 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 44px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 40px;
+  padding: 10px 16px;
+  border-left: 3px solid var(--accent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(90deg, rgba(255, 42, 85, 0.09), transparent 65%);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .section-meta-bar .meta-index {
-  color: var(--accent);
+  color: var(--cyan);
   font-weight: 500;
 }
 
 .section-heading-group {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 48px;
+  gap: 12px;
+  margin-bottom: 46px;
 }
 
 .section-eyebrow {
@@ -59,82 +63,105 @@
 }
 
 .section-eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 1px;
-  background: var(--accent);
+  content: "◆";
+  color: var(--cyan);
+  font-size: 10px;
 }
 
 .section-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(38px, 5.2vw, 72px);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-family: var(--font-anime);
+  font-size: clamp(32px, 4.6vw, 64px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   color: var(--text-primary);
 }
 
 .section-title .outline-text {
   color: transparent;
-  -webkit-text-stroke: 1.2px rgba(245, 245, 247, 0.5);
+  -webkit-text-stroke: 1.4px rgba(0, 240, 255, 0.72);
 }
 
 .section-title .accent-text {
-  background: linear-gradient(120deg, var(--accent) 0%, #ff9a52 50%, var(--accent-bright) 100%);
-  background-size: 200% auto;
+  background: linear-gradient(95deg, var(--accent) 0%, #ff7b3d 48%, var(--cyan) 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gradientShift 5s ease infinite;
+  animation: animeGradientFlow 4.5s linear infinite;
 }
 
-@keyframes gradientShift {
-  0%,
-  100% {
+@keyframes animeGradientFlow {
+  0% {
     background-position: 0% 50%;
   }
   50% {
     background-position: 100% 50%;
   }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .section-subtitle {
   margin: 0;
-  max-width: 620px;
+  max-width: 650px;
   font-size: 15px;
   line-height: 1.75;
   color: var(--text-secondary);
 }
 
-/* Glass Card */
+/* Chamfered Anime HUD Card */
 .glass-card {
   position: relative;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  background: linear-gradient(150deg, rgba(18, 18, 32, 0.88), rgba(9, 9, 17, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  clip-path: var(--cut-md);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition:
-    border-color 0.3s ease,
-    transform 0.3s ease,
-    background 0.3s ease,
-    box-shadow 0.3s ease;
+    border-color 0.28s ease,
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+  pointer-events: none;
+}
+
+.glass-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(270deg, var(--accent), transparent);
+  pointer-events: none;
 }
 
 .glass-card:hover {
-  border-color: var(--border-accent);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 36px rgba(255, 90, 31, 0.12);
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 42, 85, 0.16);
 }
 
-/* Tech Chip */
+/* Anime Tech Chip */
 .tech-chip {
   display: inline-flex;
   align-items: center;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
+  padding: 5px 12px;
+  clip-path: var(--cut-sm);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  background: rgba(0, 240, 255, 0.05);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.04em;
@@ -143,20 +170,21 @@
 }
 
 .tech-chip:hover {
-  border-color: var(--border-accent);
-  color: var(--text-primary);
-  background: rgba(255, 90, 31, 0.12);
-  transform: translateY(-1px);
+  border-color: var(--accent);
+  color: #ffffff;
+  background: rgba(255, 42, 85, 0.2);
+  transform: translateY(-2px);
 }
 
-/* Scroll Progress Line */
+/* Scroll Progress Energy Bar */
 .scroll-progress-bar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), #ff9a52, var(--cyan));
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #ff7b3d, var(--cyan));
+  box-shadow: 0 0 12px var(--accent);
   transform-origin: 0% 50%;
   z-index: 250;
   pointer-events: none;
@@ -164,16 +192,16 @@
 
 @media (max-width: 768px) {
   .section-shell {
-    padding: 78px 5vw;
+    padding: 76px 5vw;
   }
 
   .section-meta-bar {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
     font-size: 10px;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
   }
 
   .section-heading-group {
-    margin-bottom: 34px;
+    margin-bottom: 32px;
   }
 }

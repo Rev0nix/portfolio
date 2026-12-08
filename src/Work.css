@@ -21,10 +21,10 @@
   align-items: center;
   gap: 8px;
   padding: 11px 18px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.03);
-  font-family: var(--font-mono);
+  clip-path: var(--cut-sm);
+  border: 1px solid var(--border-cyan);
+  background: rgba(0, 240, 255, 0.06);
+  font-family: var(--font-anime);
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -32,8 +32,8 @@
 }
 
 .work-github-pill:hover {
-  border-color: var(--border-accent);
-  background: rgba(255, 90, 31, 0.1);
+  border-color: var(--accent);
+  background: rgba(255, 42, 85, 0.16);
 }
 
 .work-filters {
@@ -48,9 +48,9 @@
   align-items: center;
   gap: 8px;
   padding: 9px 16px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.025);
+  clip-path: var(--cut-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -61,15 +61,15 @@
 }
 
 .filter-pill:hover {
-  border-color: var(--border-strong);
-  color: var(--text-primary);
+  border-color: var(--cyan);
+  color: var(--cyan);
 }
 
 .filter-pill.is-active {
-  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  background: linear-gradient(120deg, var(--accent), var(--accent-orange));
   border-color: transparent;
   color: #ffffff;
-  box-shadow: 0 8px 24px rgba(255, 90, 31, 0.26);
+  box-shadow: 0 8px 24px rgba(255, 42, 85, 0.34);
 }
 
 .filter-count {
@@ -120,6 +120,30 @@
   font-weight: 500;
 }
 
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  clip-path: var(--cut-sm);
+  font-family: var(--font-anime);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.rank-badge.is-s {
+  background: linear-gradient(120deg, var(--accent), var(--accent-orange));
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 42, 85, 0.35);
+}
+
+.rank-badge.is-a {
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--cyan);
+}
+
 .project-cat {
   color: var(--text-muted);
 }
@@ -158,10 +182,10 @@
 
 .project-card-body h3 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(24px, 2.4vw, 32px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: var(--font-anime);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
   color: var(--text-primary);
 }
 
@@ -169,7 +193,7 @@
   margin: 6px 0 12px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--accent-bright);
+  color: var(--cyan);
 }
 
 .project-desc {

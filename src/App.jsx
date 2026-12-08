@@ -1,6 +1,7 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 import "./App.css";
 
+import AnimeParticles from "./components/AnimeParticles";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import SmoothScroll from "./components/SmoothScroll";
@@ -25,6 +26,7 @@ function App() {
   return (
     <>
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
+      <AnimeParticles />
       <SmoothScroll />
       <Navbar />
 

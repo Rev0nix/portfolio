@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, ExternalLink, Layers, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Layers, Sparkles, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { GithubIcon } from "./components/BrandIcons";
 import Reveal from "./components/Reveal";
@@ -21,19 +21,19 @@ export default function Work() {
     <section className="section-shell work-section" id="work">
       <div className="section-inner">
         <div className="section-meta-bar">
-          <span className="meta-index">03 / SELECTED WORK</span>
+          <span className="meta-index">03 // 作品集 · ARTIFACTS</span>
           <span>{String(PROJECTS.length).padStart(2, "0")} SHIPPED BUILDS</span>
         </div>
 
         <Reveal>
           <div className="work-top-row">
             <div className="section-heading-group">
-              <span className="section-eyebrow">PROJECTS &amp; SYSTEMS</span>
+              <span className="section-eyebrow">DEPLOYED ARSENAL</span>
               <h2 className="section-title">
-                FEATURED <span className="accent-text">BUILDS.</span>
+                S-RANK <span className="accent-text">ARTIFACTS.</span>
               </h2>
               <p className="section-subtitle">
-                Production-minded applications spanning AWS cloud security, DevOps automation,
+                Production-minded builds spanning AWS cloud security, DevOps automation,
                 cross-platform Rust/Kotlin bridges, civic mapping, and full-stack AI platforms.
               </p>
             </div>
@@ -84,15 +84,20 @@ export default function Work() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 whileHover={{ y: -6 }}
-                transition={{ duration: 0.32, delay: Math.min(index * 0.04, 0.2) }}
+                transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.2) }}
                 className={`project-bento-card glass-card ${
-                  project.featured && activeFilter === "All" ? "is-featured" : ""
+                  project.featured ? "is-featured" : ""
                 }`}
               >
                 <div className="project-card-top">
                   <div className="project-meta-badges">
-                    <span className="project-num">{project.number}</span>
-                    <span className="project-cat">{project.category}</span>
+                    <span className={`rank-badge ${project.featured ? "is-s" : "is-a"}`}>
+                      <Sparkles size={10} aria-hidden="true" />
+                      {project.featured ? "S-RANK" : "A-RANK"}
+                    </span>
+                    <span className="project-cat">
+                      {project.number} · {project.category}
+                    </span>
                   </div>
 
                   <div className="project-links-row">
@@ -165,15 +170,16 @@ export default function Work() {
               role="dialog"
               aria-modal="true"
               aria-label={selectedProject.title}
-              initial={{ opacity: 0, scale: 0.95, y: 18 }}
+              initial={{ opacity: 0, scale: 0.94, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 14 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.24 }}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-top">
                 <span className="project-cat">
-                  {selectedProject.number} · {selectedProject.category}
+                  [{selectedProject.featured ? "S-RANK" : "A-RANK"}] · {selectedProject.number} ·{" "}
+                  {selectedProject.category}
                 </span>
                 <button
                   type="button"

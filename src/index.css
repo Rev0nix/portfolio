@@ -1,31 +1,38 @@
 :root {
-  --bg-primary: #060608;
-  --bg-secondary: #0c0c10;
-  --surface-glass: rgba(16, 16, 22, 0.72);
-  --surface-card: rgba(255, 255, 255, 0.025);
-  --surface-card-hover: rgba(255, 90, 31, 0.06);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --border-accent: rgba(255, 90, 31, 0.42);
+  --bg-primary: #05050a;
+  --bg-secondary: #090912;
+  --surface-glass: rgba(12, 12, 22, 0.8);
+  --surface-card: rgba(16, 16, 28, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-accent: rgba(255, 42, 85, 0.55);
+  --border-cyan: rgba(0, 240, 255, 0.45);
 
-  --text-primary: #f5f5f7;
-  --text-secondary: rgba(245, 245, 247, 0.7);
-  --text-muted: rgba(245, 245, 247, 0.45);
+  --text-primary: #f6f7fb;
+  --text-secondary: rgba(235, 238, 250, 0.76);
+  --text-muted: rgba(200, 208, 230, 0.5);
 
-  --accent: #ff5a1f;
-  --accent-bright: #ff823a;
-  --accent-deep: #d93800;
-  --accent-glow: rgba(255, 90, 31, 0.22);
+  /* Anime Cyber-Shonen Neon Palette */
+  --accent: #ff2a55;
+  --accent-orange: #ff5e1a;
+  --accent-bright: #ff6b3d;
+  --accent-deep: #b80f3a;
+  --cyan: #00f0ff;
+  --violet: #9d4edd;
   --emerald: #22c55e;
-  --cyan: #38bdf8;
+  --gold: #fbbf24;
 
+  --font-anime: "Orbitron", "Space Grotesk", sans-serif;
   --font-display: "Space Grotesk", "Inter", sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --cut-sm: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --cut-md: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  --cut-lg: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
   --radius-pill: 999px;
 
   font-family: var(--font-sans);
@@ -46,7 +53,7 @@ html {
   background: var(--bg-primary);
   scroll-behavior: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 90, 31, 0.5) var(--bg-primary);
+  scrollbar-color: var(--accent) var(--bg-primary);
 }
 
 body {
@@ -60,7 +67,7 @@ body {
   line-height: 1.6;
 }
 
-/* Subtle architectural dot matrix + ambient radial glow */
+/* Manga Halftone Dots + Diagonal Speed-Lines Overlay */
 body::before {
   content: "";
   position: fixed;
@@ -68,11 +75,18 @@ body::before {
   z-index: -2;
   pointer-events: none;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 90%);
+    radial-gradient(rgba(255, 42, 85, 0.08) 1px, transparent 1px),
+    repeating-linear-gradient(
+      -35deg,
+      rgba(0, 240, 255, 0.015) 0px,
+      rgba(0, 240, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 44px
+    );
+  background-size: 26px 26px, 100% 100%;
 }
 
+/* Anime Neon Rim Lighting */
 body::after {
   content: "";
   position: fixed;
@@ -80,9 +94,9 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 82% 14%, rgba(255, 90, 31, 0.08), transparent 34%),
-    radial-gradient(circle at 12% 48%, rgba(255, 70, 0, 0.05), transparent 32%),
-    radial-gradient(circle at 75% 84%, rgba(56, 189, 248, 0.035), transparent 30%);
+    radial-gradient(circle at 86% 14%, rgba(255, 42, 85, 0.16), transparent 36%),
+    radial-gradient(circle at 10% 42%, rgba(0, 240, 255, 0.1), transparent 34%),
+    radial-gradient(circle at 75% 84%, rgba(157, 78, 221, 0.14), transparent 34%);
 }
 
 a {
@@ -105,12 +119,8 @@ img {
   display: block;
 }
 
-canvas {
-  display: block;
-}
-
 ::selection {
-  background: rgba(255, 90, 31, 0.3);
+  background: rgba(255, 42, 85, 0.35);
   color: #ffffff;
 }
 
@@ -123,12 +133,8 @@ canvas {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 90, 31, 0.45);
+  background: linear-gradient(180deg, var(--accent), var(--cyan));
   border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 90, 31, 0.8);
 }
 
 @media (prefers-reduced-motion: reduce) {

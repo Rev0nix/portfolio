@@ -54,16 +54,16 @@ export default function Contact() {
     <footer className="section-shell contact-section" id="contact">
       <div className="section-inner">
         <div className="section-meta-bar">
-          <span className="meta-index">08 / CONTACT</span>
-          <span>OPEN FOR COLLABORATION</span>
+          <span className="meta-index">08 // 連絡 · ALLIANCE SUMMON</span>
+          <span>OPEN FOR NEW QUESTS</span>
         </div>
 
         <Reveal>
           <div className="contact-hero-card glass-card">
-            <span className="section-eyebrow">HAVE AN IDEA OR ROLE?</span>
+            <span className="section-eyebrow">SYSTEM INVITATION</span>
 
             <h2 className="contact-big-heading">
-              LET&apos;S <span className="accent-text">BUILD</span> SOMETHING GREAT.
+              START A <span className="accent-text">NEW QUEST</span> TOGETHER.
             </h2>
 
             <p className="contact-subcopy">
