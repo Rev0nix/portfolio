@@ -1,19 +1,19 @@
 .experience-section {
-  background: radial-gradient(circle at 80% 30%, rgba(255, 90, 31, 0.07), transparent 42%),
+  background: radial-gradient(circle at 80% 30%, rgba(255, 90, 31, 0.08), transparent 42%),
     var(--bg-primary);
 }
 
 .experience-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 22px;
   align-items: stretch;
 }
 
 .experience-selector-col {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .experience-tabs {
@@ -23,19 +23,29 @@
 }
 
 .experience-tab-card {
+  position: relative;
+  overflow: hidden;
   text-align: left;
   padding: 16px 18px;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   background: rgba(255, 255, 255, 0.02);
 }
 
-.experience-tab-card.is-active {
-  border-color: var(--border-accent);
-  background: linear-gradient(155deg, rgba(255, 90, 31, 0.14), rgba(255, 255, 255, 0.02));
-  box-shadow: 0 12px 32px rgba(255, 90, 31, 0.12);
+.exp-active-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(255, 90, 31, 0.16), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--border-accent);
+  pointer-events: none;
+}
+
+.exp-tab-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .exp-tab-top {
@@ -59,7 +69,7 @@
 .experience-tab-card h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--text-primary);
@@ -74,12 +84,87 @@
   color: var(--text-muted);
 }
 
-.experience-detail-card {
-  padding: 28px;
+.experience-metrics-card {
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  flex: 1;
+  gap: 16px;
+}
+
+.metrics-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent-bright);
+}
+
+.lab-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.metrics-bars-list {
+  display: grid;
+  gap: 12px;
+}
+
+.metric-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.metric-bar-label strong {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-bright);
+}
+
+.metric-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.metric-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent), #ff9a52);
+  box-shadow: 0 0 14px rgba(255, 90, 31, 0.45);
+}
+
+.experience-detail-wrap {
+  display: flex;
+}
+
+.experience-detail-card {
+  width: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
 .exp-detail-header {
@@ -109,7 +194,7 @@
 .exp-detail-header h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(22px, 2.3vw, 28px);
+  font-size: clamp(22px, 2.3vw, 29px);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -139,7 +224,7 @@
 .exp-detail-summary {
   margin: 0;
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--text-secondary);
 }
 
@@ -148,7 +233,7 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 11px;
+  gap: 12px;
 }
 
 .exp-highlights-list li {
@@ -156,7 +241,7 @@
   align-items: flex-start;
   gap: 10px;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--text-secondary);
 }
 
@@ -168,88 +253,15 @@
 
 .exp-stack-row {
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: 8px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.experience-lab-card {
-  height: 100%;
-  min-height: 500px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: radial-gradient(circle at 50% 45%, rgba(255, 90, 31, 0.14), rgba(10, 10, 15, 0.9));
-}
-
-.lab-card-header,
-.lab-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.lab-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--accent-bright);
-}
-
-.lab-hint,
-.lab-index {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
-}
-
-.lab-canvas-wrap {
-  flex: 1;
-  min-height: 360px;
-  width: 100%;
-  cursor: grab;
-}
-
-.lab-canvas-wrap:active {
-  cursor: grabbing;
-}
-
-.lab-canvas-fallback {
-  height: 360px;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.lab-card-footer strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-}
-
-.lab-card-footer span {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--text-muted);
-}
-
 @media (max-width: 1020px) {
   .experience-grid {
     grid-template-columns: 1fr;
-  }
-
-  .experience-lab-card {
-    min-height: 400px;
   }
 }
 
@@ -262,7 +274,8 @@
     align-items: flex-start;
   }
 
-  .experience-detail-card {
+  .experience-detail-card,
+  .experience-metrics-card {
     padding: 20px;
   }
 }

@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Award, Shield } from "lucide-react";
 import Reveal from "./components/Reveal";
 import { NCC_HIGHLIGHTS } from "./data/portfolioData";
@@ -55,14 +56,18 @@ export default function NCC() {
           <div className="ncc-cards-grid">
             {NCC_HIGHLIGHTS.map((item, idx) => (
               <Reveal key={item.number} delay={idx * 0.06}>
-                <article className="ncc-bento-card glass-card">
+                <motion.article
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.22 }}
+                  className="ncc-bento-card glass-card"
+                >
                   <div className="ncc-card-head">
                     <span className="ncc-num">{item.number}</span>
                     <span className="ncc-sub-tag">{item.subtitle}</span>
                   </div>
                   <h3>{item.title}</h3>
                   <p>{item.detail}</p>
-                </article>
+                </motion.article>
               </Reveal>
             ))}
           </div>

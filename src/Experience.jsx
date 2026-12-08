@@ -1,10 +1,17 @@
-import { lazy, Suspense, useState } from "react";
-import { Briefcase, Calendar, CheckCircle2, MapPin, Orbit } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Activity, Briefcase, Calendar, CheckCircle2, MapPin } from "lucide-react";
 import Reveal from "./components/Reveal";
 import { EXPERIENCES } from "./data/portfolioData";
 import "./Experience.css";
 
-const ExperienceCanvas = lazy(() => import("./components/ExperienceCanvas"));
+const FOCUS_METRICS = [
+  { label: "Full-Stack Web (React / Node / FastAPI)", value: 92 },
+  { label: "DevOps & CI/CD (Docker / GitHub Actions)", value: 86 },
+  { label: "Cloud & Security (AWS / Terraform / CSPM)", value: 82 },
+  { label: "Mobile & Systems (Kotlin / Rust / Tauri)", value: 84 },
+  { label: "Motion UI & Creative Direction", value: 88 },
+];
 
 export default function Experience() {
   const [activeId, setActiveId] = useState(EXPERIENCES[0].id);
@@ -26,7 +33,7 @@ export default function Experience() {
             </h2>
             <p className="section-subtitle">
               From shipping cloud security scanners and CI/CD platforms to cross-platform
-              Rust/Kotlin systems, 3D WebGL interfaces, and NCC battalion leadership.
+              Rust/Kotlin systems, animated web interfaces, and NCC battalion leadership.
             </p>
           </div>
         </Reveal>
@@ -37,101 +44,133 @@ export default function Experience() {
               {EXPERIENCES.map((exp) => {
                 const isActive = exp.id === activeId;
                 return (
-                  <button
+                  <motion.button
                     key={exp.id}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.98 }}
                     className={`experience-tab-card glass-card ${isActive ? "is-active" : ""}`}
                     onClick={() => setActiveId(exp.id)}
                   >
-                    <div className="exp-tab-top">
-                      <span className="exp-tab-num">{exp.number}</span>
-                      <span className="exp-tab-type">{exp.type}</span>
+                    {isActive && (
+                      <motion.div
+                        layoutId="expActiveHighlight"
+                        className="exp-active-glow"
+                        transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                      />
+                    )}
+                    <div className="exp-tab-content">
+                      <div className="exp-tab-top">
+                        <span className="exp-tab-num">{exp.number}</span>
+                        <span className="exp-tab-type">{exp.type}</span>
+                      </div>
+                      <h3>{exp.role}</h3>
+                      <div className="exp-tab-meta">
+                        <span>{exp.organization}</span>
+                        <span>{exp.period}</span>
+                      </div>
                     </div>
-                    <h3>{exp.role}</h3>
-                    <div className="exp-tab-meta">
-                      <span>{exp.organization}</span>
-                      <span>{exp.period}</span>
-                    </div>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
 
-            <div className="experience-detail-card glass-card" role="tabpanel">
-              <div className="exp-detail-header">
-                <div>
-                  <span className="exp-detail-badge">
-                    <Briefcase size={12} aria-hidden="true" />
-                    {activeExp.type}
-                  </span>
-                  <h3>{activeExp.role}</h3>
-                  <p className="exp-detail-org">{activeExp.organization}</p>
-                </div>
-
-                <div className="exp-detail-meta">
-                  <span>
-                    <Calendar size={12} aria-hidden="true" />
-                    {activeExp.period}
-                  </span>
-                  <span>
-                    <MapPin size={12} aria-hidden="true" />
-                    {activeExp.location}
-                  </span>
-                </div>
+            <div className="experience-metrics-card glass-card">
+              <div className="metrics-card-head">
+                <span className="lab-badge">
+                  <Activity size={13} aria-hidden="true" />
+                  ENGINEERING FOCUS MATRIX
+                </span>
+                <span className="lab-hint">ACTIVE 2026</span>
               </div>
 
-              <p className="exp-detail-summary">{activeExp.summary}</p>
-
-              <ul className="exp-highlights-list">
-                {activeExp.highlights.map((point) => (
-                  <li key={point}>
-                    <CheckCircle2 size={15} className="exp-check-icon" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="exp-stack-row">
-                {activeExp.stack.map((tech) => (
-                  <span key={tech} className="tech-chip">
-                    {tech}
-                  </span>
+              <div className="metrics-bars-list">
+                {FOCUS_METRICS.map((metric, idx) => (
+                  <div key={metric.label} className="metric-bar-row">
+                    <div className="metric-bar-label">
+                      <span>{metric.label}</span>
+                      <strong>{metric.value}%</strong>
+                    </div>
+                    <div className="metric-bar-track">
+                      <motion.div
+                        className="metric-bar-fill"
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${metric.value}%` }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{
+                          duration: 0.9,
+                          delay: idx * 0.08,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                      />
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <Reveal delay={0.12}>
-            <div className="experience-lab-card glass-card">
-              <div className="lab-card-header">
-                <span className="lab-badge">
-                  <Orbit size={13} aria-hidden="true" />
-                  INTERACTIVE 3D LAB
-                </span>
-                <span className="lab-hint">DRAG TO ORBIT</span>
-              </div>
+          <div className="experience-detail-wrap">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeExp.id}
+                role="tabpanel"
+                className="experience-detail-card glass-card"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="exp-detail-header">
+                  <div>
+                    <span className="exp-detail-badge">
+                      <Briefcase size={12} aria-hidden="true" />
+                      {activeExp.type}
+                    </span>
+                    <h3>{activeExp.role}</h3>
+                    <p className="exp-detail-org">{activeExp.organization}</p>
+                  </div>
 
-              <div className="lab-canvas-wrap">
-                <Suspense
-                  fallback={
-                    <div className="lab-canvas-fallback">Initializing WebGL Core...</div>
-                  }
-                >
-                  <ExperienceCanvas />
-                </Suspense>
-              </div>
-
-              <div className="lab-card-footer">
-                <div>
-                  <strong>REALTIME GRAPHICS &amp; MOTION</strong>
-                  <span>Three.js · React Three Fiber · Framer Motion</span>
+                  <div className="exp-detail-meta">
+                    <span>
+                      <Calendar size={12} aria-hidden="true" />
+                      {activeExp.period}
+                    </span>
+                    <span>
+                      <MapPin size={12} aria-hidden="true" />
+                      {activeExp.location}
+                    </span>
+                  </div>
                 </div>
-                <span className="lab-index">CORE / 002</span>
-              </div>
-            </div>
-          </Reveal>
+
+                <p className="exp-detail-summary">{activeExp.summary}</p>
+
+                <ul className="exp-highlights-list">
+                  {activeExp.highlights.map((point, idx) => (
+                    <motion.li
+                      key={point}
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.3, delay: idx * 0.06 }}
+                    >
+                      <CheckCircle2 size={15} className="exp-check-icon" aria-hidden="true" />
+                      <span>{point}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+
+                <div className="exp-stack-row">
+                  {activeExp.stack.map((tech) => (
+                    <span key={tech} className="tech-chip">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

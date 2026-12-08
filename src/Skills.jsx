@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Cpu } from "lucide-react";
 import Reveal from "./components/Reveal";
 import { SKILL_CATEGORIES, TECH_MARQUEE } from "./data/portfolioData";
@@ -27,7 +28,7 @@ export default function Skills() {
       <div className="section-inner">
         <div className="section-meta-bar">
           <span className="meta-index">04 / TECHNICAL ARSENAL</span>
-          <span>FULL-STACK · DEVOPS · SYSTEMS · 3D</span>
+          <span>FULL-STACK · DEVOPS · SYSTEMS · MOTION</span>
         </div>
 
         <Reveal>
@@ -38,7 +39,7 @@ export default function Skills() {
             </h2>
             <p className="section-subtitle">
               A modern multi-disciplinary toolkit spanning web engineering, DevOps pipelines,
-              AWS security, Rust &amp; Kotlin systems, interactive 3D, and visual direction.
+              AWS security, Rust &amp; Kotlin systems, interactive motion, and visual direction.
             </p>
           </div>
         </Reveal>
@@ -56,23 +57,33 @@ export default function Skills() {
 
         <div className="skills-filter-bar" role="tablist" aria-label="Filter skill categories">
           {SKILL_FILTERS.map((cat) => (
-            <button
+            <motion.button
               key={cat}
               type="button"
               role="tab"
               aria-selected={selectedCategory === cat}
+              whileTap={{ scale: 0.96 }}
               className={`filter-pill ${selectedCategory === cat ? "is-active" : ""}`}
               onClick={() => setSelectedCategory(cat)}
             >
               {cat}
-            </button>
+            </motion.button>
           ))}
         </div>
 
-        <div className="skills-bento-grid">
-          {visibleSkills.map((group, index) => (
-            <Reveal key={group.number} delay={Math.min(index * 0.05, 0.25)}>
-              <article className="skill-bento-card glass-card">
+        <motion.div layout className="skills-bento-grid">
+          <AnimatePresence mode="popLayout">
+            {visibleSkills.map((group, index) => (
+              <motion.article
+                key={group.number}
+                layout
+                initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.2) }}
+                className="skill-bento-card glass-card"
+              >
                 <div className="skill-card-head">
                   <span className="skill-card-num">{group.number}</span>
                   <span className="skill-card-level">{group.level}</span>
@@ -88,10 +99,10 @@ export default function Skills() {
                     </span>
                   ))}
                 </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

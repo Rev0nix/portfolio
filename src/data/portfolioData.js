@@ -24,7 +24,7 @@ export const HERO_STATS = [
   { value: "10+", label: "Projects Engineered" },
   { value: "2028", label: "BE ISE Graduating" },
   { value: "39 KAR", label: "Inf Bn NCC Cadet" },
-  { value: "3D / CI", label: "WebGL & DevOps" },
+  { value: "CI / CD", label: "DevOps & Full-Stack" },
 ];
 
 export const ABOUT_PILLARS = [

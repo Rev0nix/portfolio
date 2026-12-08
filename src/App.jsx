@@ -4,7 +4,6 @@ import "./App.css";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import SmoothScroll from "./components/SmoothScroll";
-import Cursor from "./components/Cursor";
 
 import About from "./About";
 import Experience from "./Experience";
@@ -26,7 +25,6 @@ function App() {
   return (
     <>
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
-      <Cursor />
       <SmoothScroll />
       <Navbar />
 

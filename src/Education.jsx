@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { BookOpen, MapPin } from "lucide-react";
 import Reveal from "./components/Reveal";
 import { EDUCATION_TIMELINE } from "./data/portfolioData";
@@ -28,7 +29,11 @@ export default function Education() {
         <div className="edu-timeline-grid">
           {EDUCATION_TIMELINE.map((item, idx) => (
             <Reveal key={item.year} delay={idx * 0.08}>
-              <article className={`edu-card glass-card ${item.current ? "is-current" : ""}`}>
+              <motion.article
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.22 }}
+                className={`edu-card glass-card ${item.current ? "is-current" : ""}`}
+              >
                 <div className="edu-card-top">
                   <span className="edu-step">{item.year}</span>
                   <span className={`edu-period ${item.current ? "is-live" : ""}`}>
@@ -49,7 +54,7 @@ export default function Education() {
                   <MapPin size={12} aria-hidden="true" />
                   <span>{item.location}</span>
                 </div>
-              </article>
+              </motion.article>
             </Reveal>
           ))}
         </div>

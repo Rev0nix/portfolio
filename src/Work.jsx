@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight, ExternalLink, Layers, X } from "lucide-react";
-import { GithubIcon } from "./components/BrandIcons";
 import { AnimatePresence, motion } from "framer-motion";
+import { GithubIcon } from "./components/BrandIcons";
 import Reveal from "./components/Reveal";
 import { PROJECTS, PROFILE } from "./data/portfolioData";
 import "./Work.css";
@@ -58,25 +58,33 @@ export default function Work() {
                 ? PROJECTS.length
                 : PROJECTS.filter((p) => p.filter === filter).length;
             return (
-              <button
+              <motion.button
                 key={filter}
                 type="button"
                 role="tab"
                 aria-selected={activeFilter === filter}
+                whileTap={{ scale: 0.96 }}
                 className={`filter-pill ${activeFilter === filter ? "is-active" : ""}`}
                 onClick={() => setActiveFilter(filter)}
               >
                 <span>{filter}</span>
                 <span className="filter-count">{count}</span>
-              </button>
+              </motion.button>
             );
           })}
         </div>
 
-        <div className="projects-bento-grid">
-          {filteredProjects.map((project, index) => (
-            <Reveal key={project.number} delay={Math.min(index * 0.05, 0.25)}>
-              <article
+        <motion.div layout className="projects-bento-grid">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => (
+              <motion.article
+                key={project.number}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.32, delay: Math.min(index * 0.04, 0.2) }}
                 className={`project-bento-card glass-card ${
                   project.featured && activeFilter === "All" ? "is-featured" : ""
                 }`}
@@ -137,10 +145,10 @@ export default function Work() {
                     <span>Inspect</span>
                   </button>
                 </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
       <AnimatePresence>

@@ -11,6 +11,7 @@
   position: relative;
   padding: 112px 6vw;
   border-top: 1px solid var(--border-subtle);
+  overflow: hidden;
 }
 
 .section-inner {
@@ -80,10 +81,22 @@
 }
 
 .section-title .accent-text {
-  background: linear-gradient(120deg, var(--accent) 0%, var(--accent-bright) 100%);
+  background: linear-gradient(120deg, var(--accent) 0%, #ff9a52 50%, var(--accent-bright) 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gradientShift 5s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .section-subtitle {
@@ -97,7 +110,7 @@
 /* Glass Card */
 .glass-card {
   position: relative;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   backdrop-filter: blur(12px);
@@ -111,7 +124,7 @@
 
 .glass-card:hover {
   border-color: var(--border-accent);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 32px rgba(255, 90, 31, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 36px rgba(255, 90, 31, 0.12);
 }
 
 /* Tech Chip */
@@ -126,13 +139,14 @@
   font-size: 11px;
   letter-spacing: 0.04em;
   color: var(--text-secondary);
-  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.2s ease;
 }
 
 .tech-chip:hover {
   border-color: var(--border-accent);
   color: var(--text-primary);
-  background: rgba(255, 90, 31, 0.1);
+  background: rgba(255, 90, 31, 0.12);
+  transform: translateY(-1px);
 }
 
 /* Scroll Progress Line */
@@ -142,45 +156,10 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  background: linear-gradient(90deg, var(--accent), #ff9a52, var(--cyan));
   transform-origin: 0% 50%;
   z-index: 250;
   pointer-events: none;
-}
-
-/* Custom Cursor (pointer devices only) */
-.custom-cursor {
-  position: fixed;
-  top: -12px;
-  left: -12px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 90, 31, 0.65);
-  pointer-events: none;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  mix-blend-mode: screen;
-}
-
-.custom-cursor span {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.custom-cursor.cursor-hover {
-  border-color: var(--accent-bright);
-  background: rgba(255, 90, 31, 0.12);
-}
-
-@media (hover: none), (pointer: coarse), (max-width: 900px) {
-  .custom-cursor {
-    display: none !important;
-  }
 }
 
 @media (max-width: 768px) {

@@ -1,8 +1,11 @@
+import { motion } from "framer-motion";
 import { ArrowUpRight, Film, Play } from "lucide-react";
 import { InstagramIcon } from "./components/BrandIcons";
 import Reveal from "./components/Reveal";
 import { CREATIVE_TRACKS, PROFILE } from "./data/portfolioData";
 import "./Creative.css";
+
+const EQUALIZER_BARS = [18, 34, 24, 42, 28, 38, 20, 32, 26];
 
 export default function Creative() {
   return (
@@ -28,10 +31,12 @@ export default function Creative() {
 
         <div className="creative-bento-grid">
           <Reveal>
-            <a
+            <motion.a
               href={PROFILE.links.instagramCreative}
               target="_blank"
               rel="noreferrer"
+              whileHover={{ y: -5 }}
+              transition={{ duration: 0.25 }}
               className="creative-showcase-card glass-card"
             >
               <div className="creative-showcase-bg" aria-hidden="true" />
@@ -44,9 +49,29 @@ export default function Creative() {
               </div>
 
               <div className="creative-play-center">
-                <span className="creative-play-ring">
+                <motion.span
+                  className="creative-play-ring"
+                  animate={{ scale: [1, 1.07, 1] }}
+                  transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                >
                   <Play size={22} fill="currentColor" aria-hidden="true" />
-                </span>
+                </motion.span>
+
+                <div className="creative-eq" aria-hidden="true">
+                  {EQUALIZER_BARS.map((height, i) => (
+                    <motion.span
+                      key={i}
+                      className="eq-bar"
+                      animate={{ height: [10, height, 12] }}
+                      transition={{
+                        duration: 1.1 + (i % 4) * 0.25,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: i * 0.08,
+                      }}
+                    />
+                  ))}
+                </div>
               </div>
 
               <div className="creative-showcase-bottom">
@@ -58,20 +83,24 @@ export default function Creative() {
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </span>
               </div>
-            </a>
+            </motion.a>
           </Reveal>
 
           <div className="creative-tracks-col">
             {CREATIVE_TRACKS.map((track, idx) => (
               <Reveal key={track.number} delay={idx * 0.07}>
-                <article className="creative-track-card glass-card">
+                <motion.article
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.22 }}
+                  className="creative-track-card glass-card"
+                >
                   <div className="creative-track-head">
                     <span className="creative-track-num">{track.number}</span>
                     <span className="creative-track-tags">{track.tags}</span>
                   </div>
                   <h3>{track.title}</h3>
                   <p>{track.description}</p>
-                </article>
+                </motion.article>
               </Reveal>
             ))}
 

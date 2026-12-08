@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Code2, Compass, GraduationCap, MapPin, ShieldCheck } from "lucide-react";
 import Reveal from "./components/Reveal";
 import { ABOUT_PILLARS, PROFILE } from "./data/portfolioData";
@@ -74,14 +75,18 @@ export default function About() {
           <div className="about-pillars-grid">
             {ABOUT_PILLARS.map((pillar, idx) => (
               <Reveal key={pillar.code} delay={idx * 0.06}>
-                <article className="pillar-card glass-card">
+                <motion.article
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.22 }}
+                  className="pillar-card glass-card"
+                >
                   <div className="pillar-top">
                     <span className="pillar-code">{pillar.code}</span>
                     <Code2 size={15} className="pillar-icon" aria-hidden="true" />
                   </div>
                   <h3>{pillar.title}</h3>
                   <p>{pillar.description}</p>
-                </article>
+                </motion.article>
               </Reveal>
             ))}
           </div>
