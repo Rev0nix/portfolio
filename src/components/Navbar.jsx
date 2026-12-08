@@ -1,17 +1,17 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X, Zap } from "lucide-react";
 import Magnetic from "./Magnetic";
 import "./Navbar.css";
 
 const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#work" },
-  { label: "Skills", href: "#skills" },
-  { label: "NCC", href: "#ncc" },
-  { label: "Education", href: "#education" },
-  { label: "Creative", href: "#creative" },
+  { label: "Lore", href: "#about" },
+  { label: "Quests", href: "#experience" },
+  { label: "Artifacts", href: "#work" },
+  { label: "Abilities", href: "#skills" },
+  { label: "Corps", href: "#ncc" },
+  { label: "Arcs", href: "#education" },
+  { label: "AMV", href: "#creative" },
 ];
 
 export default function Navbar() {
@@ -32,13 +32,13 @@ export default function Navbar() {
       className={`site-header ${scrolled ? "is-scrolled" : ""}`}
       initial={{ opacity: 0, y: -18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
     >
       <nav className="navbar-shell" aria-label="Primary Navigation">
         <a href="#top" className="brand-mark" aria-label="Revanth H M Home">
-          <span className="brand-dot" aria-hidden="true" />
+          <span className="brand-slash" aria-hidden="true">//</span>
           <span className="brand-text">
-            RH<span>.</span>
+            RH<span>.</span>00
           </span>
         </a>
 
@@ -53,8 +53,8 @@ export default function Navbar() {
         <div className="nav-actions">
           <Magnetic strength={0.18}>
             <a href="#contact" className="nav-cta">
-              <span>Let&apos;s Talk</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
+              <Zap size={13} aria-hidden="true" />
+              <span>Summon</span>
             </a>
           </Magnetic>
 
@@ -86,12 +86,12 @@ export default function Navbar() {
                 className="mobile-drawer-link"
                 onClick={closeMenu}
               >
-                {item.label}
+                ◆ {item.label}
               </a>
             ))}
             <a href="#contact" className="mobile-drawer-cta" onClick={closeMenu}>
-              Let&apos;s Talk
-              <ArrowUpRight size={15} />
+              <Zap size={14} />
+              Summon / Contact
             </a>
           </motion.div>
         )}

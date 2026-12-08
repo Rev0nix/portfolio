@@ -27,15 +27,15 @@ export default function Skills() {
     <section className="section-shell skills-section" id="skills">
       <div className="section-inner">
         <div className="section-meta-bar">
-          <span className="meta-index">04 / TECHNICAL SKILLS</span>
-          <span>FULL-STACK · DEVOPS · SYSTEMS · MOTION</span>
+          <span className="meta-index">04 // SKILL TREE</span>
+          <span>FULL-STACK · DEVOPS · SYSTEMS · ANIME MOTION</span>
         </div>
 
         <Reveal>
           <div className="section-heading-group">
-            <span className="section-eyebrow">CAPABILITIES &amp; STACK</span>
+            <span className="section-eyebrow">PASSIVE &amp; ACTIVE ABILITIES</span>
             <h2 className="section-title">
-              SKILLS &amp; <span className="outline-text">TOOLS.</span>
+              SKILL <span className="outline-text">TREE.</span>
             </h2>
             <p className="section-subtitle">
               A modern multi-disciplinary toolkit spanning web engineering, DevOps pipelines,

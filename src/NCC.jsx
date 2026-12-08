@@ -9,7 +9,7 @@ export default function NCC() {
     <section className="section-shell ncc-section" id="ncc">
       <div className="section-inner">
         <div className="section-meta-bar">
-          <span className="meta-index">05 / NCC EXPERIENCE</span>
+          <span className="meta-index">05 // CORPS COMMAND</span>
           <span>39 KAR INF BN NCC · OCT 2024 — PRESENT</span>
         </div>
 
@@ -31,7 +31,7 @@ export default function NCC() {
               </div>
 
               <h2 className="section-title ncc-heading">
-                NCC <span className="accent-text">JOURNEY.</span>
+                CORPS <span className="accent-text">SPIRIT.</span>
               </h2>
 
               <p className="ncc-lead">

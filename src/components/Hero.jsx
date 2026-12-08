@@ -1,38 +1,38 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDownRight, MapPin, Sparkles, Terminal } from "lucide-react";
+import { ArrowDownRight, MapPin, Sparkles, Swords } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
-import HeroShowcase from "./HeroShowcase";
+import AnimeCharacterCard from "./AnimeCharacterCard";
 import Magnetic from "./Magnetic";
 import { HERO_STATS, PROFILE } from "../data/portfolioData";
 import "./Hero.css";
 
-const CYCLING_ROLES = [
-  "Full-Stack Developer",
-  "Aspiring DevOps Engineer",
-  "Cloud & Security Builder",
-  "Creative Video Editor",
+const CYCLING_CLASSES = [
+  "CLASS // FULL-STACK ARCHITECT",
+  "CLASS // DEVOPS & CLOUD RUNNER",
+  "CLASS // SECURITY HUNTER (AWS)",
+  "CLASS // ANIME AMV DIRECTOR",
 ];
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
+  const [classIdx, setClassIdx] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % CYCLING_ROLES.length);
-    }, 2400);
+      setClassIdx((prev) => (prev + 1) % CYCLING_CLASSES.length);
+    }, 2500);
     return () => clearInterval(timer);
   }, []);
 
   return (
     <section className="hero-section" id="top">
-      {/* Animated Neon Aurora & Motion Lines */}
-      <div className="hero-motion-bg" aria-hidden="true">
-        <div className="aurora-blob blob-crimson" />
-        <div className="aurora-blob blob-cyan" />
-        <div className="aurora-blob blob-violet" />
-        <div className="motion-beam beam-one" />
-        <div className="motion-beam beam-two" />
+      {/* Anime Speed-Lines & Neon Aura */}
+      <div className="hero-anime-bg" aria-hidden="true">
+        <div className="anime-aura-one" />
+        <div className="anime-aura-two" />
+        <div className="anime-speed-slash slash-a" />
+        <div className="anime-speed-slash slash-b" />
+        <div className="anime-katakana-watermark">REVANTH // REV0NIX</div>
       </div>
 
       <div className="hero-container">
@@ -44,36 +44,45 @@ export default function Hero() {
         >
           <span className="status-pill">
             <span className="status-dot" />
-            {PROFILE.availability}
+            SYSTEM ONLINE · {PROFILE.availability}
           </span>
           <span className="location-pill">
             <MapPin size={12} aria-hidden="true" />
-            BENGALURU · INDIA
+            BENGALURU · SECTOR IN
           </span>
         </motion.div>
 
         <div className="hero-split-grid">
           <div className="hero-copy">
             <motion.div
-              className="hero-role-cycler"
+              className="hero-class-banner"
               initial={{ opacity: 0, x: -18 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.08 }}
             >
-              <Terminal size={14} aria-hidden="true" />
-              <div className="role-swap-window" aria-live="polite">
+              <Swords size={14} aria-hidden="true" />
+              <div className="class-swap-window" aria-live="polite">
                 <AnimatePresence mode="wait">
                   <motion.span
-                    key={CYCLING_ROLES[roleIndex]}
-                    initial={{ opacity: 0, y: 11 }}
+                    key={CYCLING_CLASSES[classIdx]}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -11 }}
-                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.28 }}
                   >
-                    {CYCLING_ROLES[roleIndex]}
+                    {CYCLING_CLASSES[classIdx]}
                   </motion.span>
                 </AnimatePresence>
               </div>
+            </motion.div>
+
+            <motion.div
+              className="hero-jp-subtitle"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.12 }}
+            >
+              DEVELOPER PROFILE // @REV0NIX
             </motion.div>
 
             <motion.h1
@@ -85,7 +94,6 @@ export default function Hero() {
               REVANTH
               <span className="hero-display-accent">
                 <span className="hero-gradient-name">H M</span>
-                <span className="hero-handle-pill">@{PROFILE.handle}</span>
               </span>
             </motion.h1>
 
@@ -95,10 +103,9 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.22 }}
             >
-              Information Science &amp; Engineering student crafting scalable{" "}
-              <strong>full-stack applications</strong>, <strong>AWS cloud security</strong> &amp;{" "}
-              <strong>DevOps pipelines</strong>, cross-platform Rust/Kotlin tools, and expressive
-              motion-driven experiences.
+              Building high-craft <strong>full-stack platforms</strong>,{" "}
+              <strong>AWS cloud security</strong> &amp; <strong>CI/CD pipelines</strong>,
+              cross-platform Rust/Kotlin bridges, and kinetic anime-inspired digital experiences.
             </motion.p>
 
             <motion.div
@@ -110,7 +117,7 @@ export default function Hero() {
               <Magnetic strength={0.14}>
                 <a href="#work" className="hero-btn-primary">
                   <Sparkles size={15} aria-hidden="true" />
-                  <span>View Projects</span>
+                  <span>Enter Artifacts</span>
                   <ArrowDownRight size={16} aria-hidden="true" />
                 </a>
               </Magnetic>
@@ -123,13 +130,13 @@ export default function Hero() {
                   className="hero-btn-secondary"
                 >
                   <GithubIcon size={15} />
-                  <span>GitHub / Rev0nix</span>
+                  <span>GitHub // Rev0nix</span>
                 </a>
               </Magnetic>
             </motion.div>
           </div>
 
-          <HeroShowcase />
+          <AnimeCharacterCard />
         </div>
 
         <motion.div
@@ -142,7 +149,7 @@ export default function Hero() {
             <motion.div
               key={stat.label}
               className="hero-stat-card glass-card"
-              whileHover={{ y: -5, scale: 1.015 }}
+              whileHover={{ y: -4 }}
               transition={{ duration: 0.22, delay: idx * 0.02 }}
             >
               <strong>{stat.value}</strong>

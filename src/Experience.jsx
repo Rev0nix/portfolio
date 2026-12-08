@@ -21,15 +21,15 @@ export default function Experience() {
     <section className="section-shell experience-section" id="experience">
       <div className="section-inner">
         <div className="section-meta-bar">
-          <span className="meta-index">02 / EXPERIENCE</span>
+          <span className="meta-index">02 // EXPERIENCE &amp; QUESTS</span>
           <span>ENGINEERING · DEVOPS · LEADERSHIP</span>
         </div>
 
         <Reveal>
           <div className="section-heading-group">
-            <span className="section-eyebrow">HANDS-ON JOURNEY</span>
+            <span className="section-eyebrow">BATTLE RECORD &amp; ROLES</span>
             <h2 className="section-title">
-              EXPERIENCE &amp; <span className="outline-text">IMPACT.</span>
+              QUEST LOG &amp; <span className="outline-text">IMPACT.</span>
             </h2>
             <p className="section-subtitle">
               From shipping cloud security scanners and CI/CD platforms to cross-platform
@@ -81,7 +81,7 @@ export default function Experience() {
               <div className="metrics-card-head">
                 <span className="lab-badge">
                   <Activity size={13} aria-hidden="true" />
-                  ENGINEERING FOCUS MATRIX
+                  POWER STATS MATRIX
                 </span>
                 <span className="lab-hint">ACTIVE 2026</span>
               </div>

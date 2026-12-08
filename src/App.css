@@ -1,5 +1,5 @@
 /* =========================================
-   ANIMATED PORTFOLIO DESIGN PRIMITIVES
+   ANIME HUD & MANGA PANEL PRIMITIVES
 ========================================= */
 
 .portfolio-main {
@@ -29,9 +29,9 @@
   gap: 16px;
   margin-bottom: 40px;
   padding: 10px 16px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(90deg, rgba(255, 42, 85, 0.08), rgba(0, 240, 255, 0.04) 55%, transparent);
+  border-left: 3px solid var(--accent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(90deg, rgba(255, 42, 85, 0.09), transparent 65%);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.2em;
@@ -48,7 +48,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 44px;
+  margin-bottom: 46px;
 }
 
 .section-eyebrow {
@@ -59,30 +59,29 @@
   font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--accent-bright);
+  color: var(--accent);
 }
 
 .section-eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  content: "◆";
+  color: var(--cyan);
+  font-size: 10px;
 }
 
 .section-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 68px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-family: var(--font-anime);
+  font-size: clamp(32px, 4.6vw, 64px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   color: var(--text-primary);
 }
 
 .section-title .outline-text {
   color: transparent;
-  -webkit-text-stroke: 1.3px rgba(0, 240, 255, 0.72);
+  -webkit-text-stroke: 1.4px rgba(0, 240, 255, 0.72);
 }
 
 .section-title .accent-text {
@@ -108,20 +107,20 @@
 
 .section-subtitle {
   margin: 0;
-  max-width: 640px;
+  max-width: 650px;
   font-size: 15px;
   line-height: 1.75;
   color: var(--text-secondary);
 }
 
-/* Vibrant Animated Glass Card */
+/* Chamfered Anime HUD Card */
 .glass-card {
   position: relative;
-  border-radius: 18px;
-  background: linear-gradient(155deg, rgba(20, 20, 36, 0.84), rgba(10, 10, 18, 0.92));
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(150deg, rgba(18, 18, 32, 0.88), rgba(9, 9, 17, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  clip-path: var(--cut-md);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition:
     border-color 0.28s ease,
     transform 0.28s ease,
@@ -131,36 +130,37 @@
 .glass-card::before {
   content: "";
   position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(255, 42, 85, 0.45), rgba(0, 240, 255, 0.35), transparent 65%);
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
   pointer-events: none;
 }
 
-.glass-card:hover::before {
-  opacity: 1;
+.glass-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(270deg, var(--accent), transparent);
+  pointer-events: none;
 }
 
 .glass-card:hover {
-  border-color: rgba(0, 240, 255, 0.38);
-  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.58), 0 0 34px rgba(255, 42, 85, 0.14);
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 42, 85, 0.16);
 }
 
-/* Tech Chip */
+/* Anime Tech Chip */
 .tech-chip {
   display: inline-flex;
   align-items: center;
   padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 240, 255, 0.2);
+  clip-path: var(--cut-sm);
+  border: 1px solid rgba(0, 240, 255, 0.22);
   background: rgba(0, 240, 255, 0.05);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -172,11 +172,11 @@
 .tech-chip:hover {
   border-color: var(--accent);
   color: #ffffff;
-  background: rgba(255, 42, 85, 0.18);
+  background: rgba(255, 42, 85, 0.2);
   transform: translateY(-2px);
 }
 
-/* Scroll Progress Bar */
+/* Scroll Progress Energy Bar */
 .scroll-progress-bar {
   position: fixed;
   top: 0;
