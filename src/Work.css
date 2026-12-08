@@ -21,10 +21,10 @@
   align-items: center;
   gap: 8px;
   padding: 11px 18px;
-  clip-path: var(--cut-sm);
+  border-radius: 999px;
   border: 1px solid var(--border-cyan);
   background: rgba(0, 240, 255, 0.06);
-  font-family: var(--font-anime);
+  font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -33,7 +33,7 @@
 
 .work-github-pill:hover {
   border-color: var(--accent);
-  background: rgba(255, 42, 85, 0.16);
+  background: rgba(255, 42, 85, 0.14);
 }
 
 .work-filters {
@@ -48,7 +48,7 @@
   align-items: center;
   gap: 8px;
   padding: 9px 16px;
-  clip-path: var(--cut-sm);
+  border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.03);
   font-family: var(--font-mono);
@@ -120,28 +120,19 @@
   font-weight: 500;
 }
 
-.rank-badge {
+.featured-badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
-  clip-path: var(--cut-sm);
-  font-family: var(--font-anime);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-}
-
-.rank-badge.is-s {
+  padding: 3px 10px;
+  border-radius: 999px;
   background: linear-gradient(120deg, var(--accent), var(--accent-orange));
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(255, 42, 85, 0.35);
-}
-
-.rank-badge.is-a {
-  background: rgba(0, 240, 255, 0.12);
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 14px rgba(255, 42, 85, 0.3);
 }
 
 .project-cat {
@@ -182,10 +173,10 @@
 
 .project-card-body h3 {
   margin: 0;
-  font-family: var(--font-anime);
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(23px, 2.3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 

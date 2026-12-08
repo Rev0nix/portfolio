@@ -9,15 +9,15 @@ export default function Education() {
     <section className="section-shell education-section" id="education">
       <div className="section-inner">
         <div className="section-meta-bar">
-          <span className="meta-index">06 // 学歴 · TRAINING ARCS</span>
-          <span>ACADEMIC PROGRESSION</span>
+          <span className="meta-index">06 / EDUCATION</span>
+          <span>ACADEMIC FOUNDATION</span>
         </div>
 
         <Reveal>
           <div className="section-heading-group">
-            <span className="section-eyebrow">STORY ARCS</span>
+            <span className="section-eyebrow">LEARNING PATH</span>
             <h2 className="section-title">
-              TRAINING <span className="outline-text">ARCS.</span>
+              ACADEMIC <span className="outline-text">JOURNEY.</span>
             </h2>
             <p className="section-subtitle">
               From school and pre-university science to Information Science &amp; Engineering in

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, ExternalLink, Layers, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Layers, Star, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { GithubIcon } from "./components/BrandIcons";
 import Reveal from "./components/Reveal";
@@ -21,16 +21,16 @@ export default function Work() {
     <section className="section-shell work-section" id="work">
       <div className="section-inner">
         <div className="section-meta-bar">
-          <span className="meta-index">03 // 作品集 · ARTIFACTS</span>
+          <span className="meta-index">03 / SELECTED WORK</span>
           <span>{String(PROJECTS.length).padStart(2, "0")} SHIPPED BUILDS</span>
         </div>
 
         <Reveal>
           <div className="work-top-row">
             <div className="section-heading-group">
-              <span className="section-eyebrow">DEPLOYED ARSENAL</span>
+              <span className="section-eyebrow">PROJECTS &amp; SYSTEMS</span>
               <h2 className="section-title">
-                S-RANK <span className="accent-text">ARTIFACTS.</span>
+                FEATURED <span className="accent-text">PROJECTS.</span>
               </h2>
               <p className="section-subtitle">
                 Production-minded builds spanning AWS cloud security, DevOps automation,
@@ -91,13 +91,14 @@ export default function Work() {
               >
                 <div className="project-card-top">
                   <div className="project-meta-badges">
-                    <span className={`rank-badge ${project.featured ? "is-s" : "is-a"}`}>
-                      <Sparkles size={10} aria-hidden="true" />
-                      {project.featured ? "S-RANK" : "A-RANK"}
-                    </span>
-                    <span className="project-cat">
-                      {project.number} · {project.category}
-                    </span>
+                    {project.featured && (
+                      <span className="featured-badge">
+                        <Star size={10} fill="currentColor" aria-hidden="true" />
+                        FEATURED
+                      </span>
+                    )}
+                    <span className="project-num">{project.number}</span>
+                    <span className="project-cat">{project.category}</span>
                   </div>
 
                   <div className="project-links-row">
@@ -147,7 +148,7 @@ export default function Work() {
                     onClick={() => setSelectedProject(project)}
                   >
                     <Layers size={13} aria-hidden="true" />
-                    <span>Inspect</span>
+                    <span>Details</span>
                   </button>
                 </div>
               </motion.article>
@@ -178,8 +179,7 @@ export default function Work() {
             >
               <div className="modal-top">
                 <span className="project-cat">
-                  [{selectedProject.featured ? "S-RANK" : "A-RANK"}] · {selectedProject.number} ·{" "}
-                  {selectedProject.category}
+                  {selectedProject.number} · {selectedProject.category}
                 </span>
                 <button
                   type="button"

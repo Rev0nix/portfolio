@@ -12,15 +12,15 @@ export default function Creative() {
     <section className="section-shell creative-section" id="creative">
       <div className="section-inner">
         <div className="section-meta-bar">
-          <span className="meta-index">07 // 創造 · AMV &amp; REELS STUDIO</span>
-          <span>ANIME EDITS · MOTION · SOUND DESIGN</span>
+          <span className="meta-index">07 / CREATIVE STUDIO</span>
+          <span>VIDEO EDITS · MOTION · VISUAL STORYTELLING</span>
         </div>
 
         <Reveal>
           <div className="section-heading-group">
-            <span className="section-eyebrow">CREATIVE DOMAIN</span>
+            <span className="section-eyebrow">ANOTHER SIDE OF ME</span>
             <h2 className="section-title">
-              ANIME <span className="accent-text">EDITS &amp; AMVs.</span>
+              FRAME <span className="accent-text">BY FRAME.</span>
             </h2>
             <p className="section-subtitle">
               Outside code and servers, I create rhythm-synced video edits, anime reels,
