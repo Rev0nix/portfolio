@@ -1,108 +1,73 @@
+import { Award, Shield } from "lucide-react";
+import Reveal from "./components/Reveal";
+import { NCC_HIGHLIGHTS } from "./data/portfolioData";
 import "./NCC.css";
 
-const nccHighlights = [
-  {
-    number: "01",
-    title: "39 KAR INF BN NCC",
-    text: "Infantry Battalion",
-  },
-
-  {
-    number: "02",
-    title: "23 OCTOBER 2024",
-    text: "NCC journey started",
-  },
-
-  {
-    number: "03",
-    title: "TSC / OT / IGC",
-    text: "NCC training and selection experiences",
-  },
-
-  {
-    number: "04",
-    title: "DISCIPLINE",
-    text: "Drill • Teamwork • Training • Responsibility",
-  },
-];
-
-function NCC() {
+export default function NCC() {
   return (
-    <section className="ncc-section" id="ncc">
-
-      <div className="ncc-header">
-        <span>05 / NCC EXPERIENCE</span>
-        <span>CADET JOURNEY / 2024—</span>
-      </div>
-
-      <div className="ncc-hero">
-
-        <div className="ncc-year">
-          <span>STARTED</span>
-          <strong>23</strong>
-          <small>OCT / 2024</small>
+    <section className="section-shell ncc-section" id="ncc">
+      <div className="section-inner">
+        <div className="section-meta-bar">
+          <span className="meta-index">05 / NCC EXPERIENCE</span>
+          <span>CADET JOURNEY · OCT 2024 — PRESENT</span>
         </div>
 
-        <div className="ncc-title">
-          <p>BEYOND CODE</p>
+        <div className="ncc-layout">
+          <Reveal>
+            <div className="ncc-emblem-card glass-card">
+              <div className="ncc-emblem-top">
+                <span className="ncc-badge">
+                  <Shield size={13} aria-hidden="true" />
+                  NATIONAL CADET CORPS
+                </span>
+                <Award size={18} className="ncc-award-icon" aria-hidden="true" />
+              </div>
 
-          <h2>
-            NCC
-            <span>JOURNEY.</span>
-          </h2>
+              <div className="ncc-date-hero">
+                <span className="ncc-date-label">ENROLLED ON</span>
+                <strong>23</strong>
+                <span className="ncc-date-sub">OCTOBER · 2024</span>
+              </div>
 
-         <p className="ncc-description">
-  My NCC journey began on 23 October 2024 with
-  39 Kar Inf Bn NCC. The experience has introduced
-  me to discipline, drill, teamwork, training and
-  responsibility beyond the classroom.
-</p>
-        </div>
+              <h2 className="section-title ncc-heading">
+                NCC <span className="accent-text">JOURNEY.</span>
+              </h2>
 
-      </div>
+              <p className="ncc-lead">
+                Serving with <strong>39 Kar Inf Bn NCC</strong> since 23 October 2024 —
+                forging discipline, parade precision, endurance, and team responsibility
+                beyond the engineering classroom.
+              </p>
 
-      <div className="ncc-grid">
-
-        {nccHighlights.map((item) => (
-          <div className="ncc-card" key={item.number}>
-
-            <span className="ncc-number">
-              {item.number}
-            </span>
-
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
+              <div className="ncc-unit-strip">
+                <div>
+                  <span>UNIT</span>
+                  <strong>39 KAR INF BN</strong>
+                </div>
+                <div>
+                  <span>CAMPS</span>
+                  <strong>TSC · OT · IGC</strong>
+                </div>
+              </div>
             </div>
+          </Reveal>
 
-            <span className="ncc-plus">+</span>
-
+          <div className="ncc-cards-grid">
+            {NCC_HIGHLIGHTS.map((item, idx) => (
+              <Reveal key={item.number} delay={idx * 0.06}>
+                <article className="ncc-bento-card glass-card">
+                  <div className="ncc-card-head">
+                    <span className="ncc-num">{item.number}</span>
+                    <span className="ncc-sub-tag">{item.subtitle}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </article>
+              </Reveal>
+            ))}
           </div>
-        ))}
-
+        </div>
       </div>
-
-      <div className="ncc-bottom">
-
-  <div>
-    <span>JOINED</span>
-    <strong>23 / 10 / 2024</strong>
-  </div>
-
-  <div>
-    <span>UNIT</span>
-    <strong>39 KAR INF BN NCC</strong>
-  </div>
-
-  <div>
-    <span>EXPERIENCE</span>
-    <strong>TSC / OT / IGC</strong>
-  </div>
-
-</div>
-
     </section>
   );
 }
-
-export default NCC;

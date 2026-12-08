@@ -3,23 +3,14 @@ import { motion } from "framer-motion";
 export default function Reveal({
   children,
   delay = 0,
-  duration = 0.9,
-  y = 60,
+  duration = 0.65,
+  y = 28,
 }) {
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        y,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        amount: 0.2,
-      }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
         duration,
         delay,

@@ -1,77 +1,47 @@
-import { useState } from "react";
-
+import { motion, useScroll, useSpring } from "framer-motion";
 import "./App.css";
-
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import SmoothScroll from "./components/SmoothScroll";
 import Cursor from "./components/Cursor";
-import LoadingScreen from "./components/LoadingScreen";
 
 import About from "./About";
+import Experience from "./Experience";
 import Work from "./Work";
+import Skills from "./Skills";
 import NCC from "./NCC";
 import Education from "./Education";
 import Creative from "./Creative";
-import Experience from "./Experience";
-import Skills from "./Skills";
 import Contact from "./Contact";
 
-
 function App() {
-  const [loading, setLoading] = useState(true);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
     <>
-      {/* =========================
-          CINEMATIC LOADING SCREEN
-      ========================== */}
-
-      {loading && (
-        <LoadingScreen
-          onComplete={() => setLoading(false)}
-        />
-      )}
-
-
-      {/* =========================
-          GLOBAL EFFECTS
-      ========================== */}
-
+      <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
       <Cursor />
-
       <SmoothScroll />
-
-
-      {/* =========================
-          NAVIGATION
-      ========================== */}
-
       <Navbar />
 
+      <main className="portfolio-main">
+        <Hero />
+        <About />
+        <Experience />
+        <Work />
+        <Skills />
+        <NCC />
+        <Education />
+        <Creative />
+      </main>
 
-      {/* =========================
-          HERO
-      ========================== */}
-
-      <Hero />
-
-<About />
-
-<Work />
-
-<NCC />
-
-<Education />
-
-<Experience />
-
-<Skills />
-
-<Creative />
-
-<Contact />
+      <Contact />
     </>
   );
 }

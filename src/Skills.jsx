@@ -1,79 +1,97 @@
+import { useMemo, useState } from "react";
+import { Cpu } from "lucide-react";
+import Reveal from "./components/Reveal";
+import { SKILL_CATEGORIES, TECH_MARQUEE } from "./data/portfolioData";
 import "./Skills.css";
 
-const skills = [
-  {
-    number: "01",
-    name: "FRONTEND",
-    items: "HTML · CSS · JAVASCRIPT · REACT",
-  },
-
-  {
-    number: "02",
-    name: "BACKEND",
-    items: "NODE.JS · EXPRESS · REST API",
-  },
-
-  {
-    number: "03",
-    name: "DATABASE",
-    items: "MONGODB · SQL",
-  },
-
-  {
-    number: "04",
-    name: "PROGRAMMING",
-    items: "JAVA · PYTHON · JAVASCRIPT",
-  },
-
-  {
-    number: "05",
-    name: "MOBILE / DESKTOP",
-    items: "ANDROID · KOTLIN · TAURI · RUST",
-  },
-
-  {
-    number: "06",
-    name: "TOOLS",
-    items: "GIT · GITHUB · LINUX · VS CODE",
-  },
+const SKILL_FILTERS = [
+  "All",
+  "Languages",
+  "Frontend & 3D",
+  "Backend & DB",
+  "DevOps & Cloud",
+  "Mobile & Systems",
+  "Creative & Tools",
 ];
 
 export default function Skills() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const visibleSkills = useMemo(() => {
+    if (selectedCategory === "All") return SKILL_CATEGORIES;
+    return SKILL_CATEGORIES.filter((group) => group.category === selectedCategory);
+  }, [selectedCategory]);
+
   return (
-    <section className="skills-section" id="skills">
-      <div className="skills-header">
-        <span>03 / SKILLS</span>
-        <span>TECHNOLOGY / CREATIVITY</span>
-      </div>
+    <section className="section-shell skills-section" id="skills">
+      <div className="section-inner">
+        <div className="section-meta-bar">
+          <span className="meta-index">04 / TECHNICAL ARSENAL</span>
+          <span>FULL-STACK · DEVOPS · SYSTEMS · 3D</span>
+        </div>
 
-      <div className="skills-title">
-        <p>WHAT I WORK WITH</p>
-
-        <h2>
-          MY
-          <br />
-          <span>ARSENAL</span>
-        </h2>
-      </div>
-
-      <div className="skills-grid">
-        {skills.map((skill) => (
-          <div className="skill-item" key={skill.number}>
-            <div className="skill-number">{skill.number}</div>
-
-            <div className="skill-info">
-              <h3>{skill.name}</h3>
-              <p>{skill.items}</p>
-            </div>
-
-            <div className="skill-symbol">+</div>
+        <Reveal>
+          <div className="section-heading-group">
+            <span className="section-eyebrow">CAPABILITIES &amp; STACK</span>
+            <h2 className="section-title">
+              UPDATED <span className="outline-text">SKILLS.</span>
+            </h2>
+            <p className="section-subtitle">
+              A modern multi-disciplinary toolkit spanning web engineering, DevOps pipelines,
+              AWS security, Rust &amp; Kotlin systems, interactive 3D, and visual direction.
+            </p>
           </div>
-        ))}
-      </div>
+        </Reveal>
 
-      <div className="skills-bottom">
-        <span>ALWAYS LEARNING</span>
-        <span>BUILD / BREAK / REBUILD</span>
+        <div className="skills-marquee-wrap" aria-hidden="true">
+          <div className="skills-marquee-track">
+            {[...TECH_MARQUEE, ...TECH_MARQUEE].map((item, idx) => (
+              <span key={`${item}-${idx}`} className="marquee-token">
+                <Cpu size={11} />
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="skills-filter-bar" role="tablist" aria-label="Filter skill categories">
+          {SKILL_FILTERS.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === cat}
+              className={`filter-pill ${selectedCategory === cat ? "is-active" : ""}`}
+              onClick={() => setSelectedCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="skills-bento-grid">
+          {visibleSkills.map((group, index) => (
+            <Reveal key={group.number} delay={Math.min(index * 0.05, 0.25)}>
+              <article className="skill-bento-card glass-card">
+                <div className="skill-card-head">
+                  <span className="skill-card-num">{group.number}</span>
+                  <span className="skill-card-level">{group.level}</span>
+                </div>
+
+                <h3>{group.title}</h3>
+                <p className="skill-card-sub">{group.subtitle}</p>
+
+                <div className="skill-chips-wrap">
+                  {group.items.map((tech) => (
+                    <span key={tech} className="tech-chip">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

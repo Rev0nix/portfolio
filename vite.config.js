@@ -5,4 +5,19 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   base: '/portfolio/',
+  build: {
+    chunkSizeWarningLimit: 800,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three') || id.includes('node_modules/@react-three')) {
+            return 'three-vendor'
+          }
+          if (id.includes('node_modules/framer-motion') || id.includes('node_modules/lenis')) {
+            return 'motion-vendor'
+          }
+        },
+      },
+    },
+  },
 })

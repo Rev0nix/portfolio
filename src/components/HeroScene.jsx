@@ -9,86 +9,48 @@ function Planet() {
     if (!planet.current) return;
 
     const time = state.clock.getElapsedTime();
+    planet.current.rotation.y += delta * 0.18;
+    planet.current.rotation.x = Math.sin(time * 0.28) * 0.1;
 
-    planet.current.rotation.y += delta * 0.16;
-    planet.current.rotation.x = Math.sin(time * 0.25) * 0.08;
-
-    // Slight mouse movement
     planet.current.position.x +=
-      (state.mouse.x * 0.35 - planet.current.position.x) * 0.015;
-
+      (state.pointer.x * 0.35 - planet.current.position.x) * 0.02;
     planet.current.position.y +=
-      (state.mouse.y * 0.25 - planet.current.position.y) * 0.015;
+      (state.pointer.y * 0.25 - planet.current.position.y) * 0.02;
   });
 
   return (
-    <Float
-      speed={0.8}
-      rotationIntensity={0.12}
-      floatIntensity={0.25}
-    >
-      <group
-  ref={planet}
-  scale={0.62}
-  position={[0.15, 0, 0]}
->
-
-        {/* MAIN PLANET */}
+    <Float speed={0.9} rotationIntensity={0.14} floatIntensity={0.28}>
+      <group ref={planet} scale={0.68} position={[0.15, 0, 0]}>
         <mesh>
-          <sphereGeometry args={[2.45, 96, 96]} />
-
+          <sphereGeometry args={[2.35, 96, 96]} />
           <meshStandardMaterial
-            color="#680500"
-            roughness={0.62}
-            metalness={0.18}
-            emissive="#4b0000"
-            emissiveIntensity={1.5}
+            color="#1c0905"
+            roughness={0.42}
+            metalness={0.45}
+            emissive="#6a1600"
+            emissiveIntensity={1.2}
           />
         </mesh>
 
-        {/* ATMOSPHERE */}
-        <mesh scale={1.07}>
-          <sphereGeometry args={[2.45, 64, 64]} />
-
-          <meshBasicMaterial
-            color="#ff2400"
-            transparent
-            opacity={0.065}
-          />
+        <mesh scale={1.06}>
+          <sphereGeometry args={[2.35, 64, 64]} />
+          <meshBasicMaterial color="#ff5a1f" transparent opacity={0.08} />
         </mesh>
 
-        {/* RING 1 */}
         <mesh rotation={[Math.PI / 2.7, 0.2, 0]}>
-          <torusGeometry
-            args={[2.85, 0.012, 16, 200]}
-          />
-
-          <meshBasicMaterial
-            color="#ff4b00"
-            transparent
-            opacity={0.78}
-          />
+          <torusGeometry args={[2.9, 0.015, 16, 200]} />
+          <meshBasicMaterial color="#ff5a1f" transparent opacity={0.85} />
         </mesh>
 
-        {/* RING 2 */}
-        <mesh
-          rotation={[
-            Math.PI / 2.55,
-            -0.15,
-            0.1,
-          ]}
-        >
-          <torusGeometry
-            args={[3.08, 0.006, 12, 200]}
-          />
-
-          <meshBasicMaterial
-            color="#ff1f00"
-            transparent
-            opacity={0.42}
-          />
+        <mesh rotation={[Math.PI / 2.55, -0.18, 0.14]}>
+          <torusGeometry args={[3.22, 0.008, 12, 200]} />
+          <meshBasicMaterial color="#ff904d" transparent opacity={0.48} />
         </mesh>
 
+        <mesh rotation={[Math.PI / 3.1, 0.42, -0.22]}>
+          <torusGeometry args={[3.5, 0.005, 12, 180]} />
+          <meshBasicMaterial color="#38bdf8" transparent opacity={0.28} />
+        </mesh>
       </group>
     </Float>
   );
@@ -97,27 +59,10 @@ function Planet() {
 function Scene() {
   return (
     <>
-      {/* DARK SPACE */}
-
-      <ambientLight intensity={0.16} />
-
-      {/* RED KEY LIGHT */}
-      <pointLight
-        position={[4, 3, 5]}
-        intensity={20}
-        distance={12}
-        color="#ff2600"
-      />
-
-      {/* ORANGE RIM LIGHT */}
-      <pointLight
-        position={[-4, -2, 3]}
-        intensity={8}
-        distance={10}
-        color="#ff7200"
-      />
-
-
+      <ambientLight intensity={0.25} />
+      <pointLight position={[4, 3, 5]} intensity={24} distance={14} color="#ff4500" />
+      <pointLight position={[-4, -2, 3]} intensity={10} distance={11} color="#ff8c42" />
+      <pointLight position={[0, -4, -3]} intensity={6} distance={10} color="#38bdf8" />
       <Planet />
     </>
   );
@@ -126,15 +71,9 @@ function Scene() {
 export default function HeroScene() {
   return (
     <Canvas
-      camera={{
-        position: [0, 0, 5.4],
-        fov: 40,
-      }}
+      camera={{ position: [0, 0, 5.4], fov: 40 }}
       dpr={[1, 1.5]}
-      gl={{
-        antialias: true,
-        alpha: true,
-      }}
+      gl={{ antialias: true, alpha: true }}
     >
       <Scene />
     </Canvas>

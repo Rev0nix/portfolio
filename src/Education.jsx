@@ -1,109 +1,59 @@
+import { BookOpen, MapPin } from "lucide-react";
+import Reveal from "./components/Reveal";
+import { EDUCATION_TIMELINE } from "./data/portfolioData";
 import "./Education.css";
 
-const education = [
-  {
-    year: "01",
-    level: "SCHOOL",
-    name: "SRI ADICHUNCHANAGIRI VIDYAVARDAKA",
-    description:
-      "School education and the foundation of my academic journey.",
-  },
-
-  {
-    year: "02",
-    level: "PUC",
-    name: "SRI ADICHUNCHANAGIRI VIDYAVARDAKA COMPOSITE PU COLLEGE",
-    description:
-      "Pre-university education and preparation for engineering.",
-  },
-
-  {
-    year: "03",
-    level: "ENGINEERING",
-    name: "SRI VENKATESHWARA COLLEGE OF ENGINEERING",
-    description:
-      "BE — Information Science and Engineering.",
-  },
-];
-
-function Education() {
+export default function Education() {
   return (
-    <section className="education-section" id="education">
-
-      <div className="education-header">
-        <span>06 / EDUCATION</span>
-        <span>THE FOUNDATION</span>
-      </div>
-
-      <div className="education-intro">
-
-        <div className="education-label">
-          WHERE IT STARTED
+    <section className="section-shell education-section" id="education">
+      <div className="section-inner">
+        <div className="section-meta-bar">
+          <span className="meta-index">06 / EDUCATION</span>
+          <span>ACADEMIC FOUNDATION</span>
         </div>
 
-        <h2>
-          MY
-          <span>JOURNEY.</span>
-        </h2>
-
-        <p>
-          From the classroom to engineering, every stage
-          has been part of the journey that shaped how I
-          learn, build and create.
-        </p>
-
-      </div>
-
-
-      <div className="education-timeline">
-
-        {education.map((item) => (
-          <div className="education-item" key={item.year}>
-
-            <div className="education-index">
-              {item.year}
-            </div>
-
-            <div className="education-line">
-              <div className="education-dot"></div>
-            </div>
-
-            <div className="education-content">
-
-              <div className="education-level">
-                {item.level}
-              </div>
-
-              <h3>
-                {item.name}
-              </h3>
-
-              <p>
-                {item.description}
-              </p>
-
-            </div>
-
-            <div className="education-arrow">
-              ↗
-            </div>
-
+        <Reveal>
+          <div className="section-heading-group">
+            <span className="section-eyebrow">LEARNING PATH</span>
+            <h2 className="section-title">
+              ACADEMIC <span className="outline-text">JOURNEY.</span>
+            </h2>
+            <p className="section-subtitle">
+              From school and pre-university science to Information Science &amp; Engineering in
+              Bengaluru — every milestone shaped how I learn, build, and solve problems.
+            </p>
           </div>
-        ))}
+        </Reveal>
 
+        <div className="edu-timeline-grid">
+          {EDUCATION_TIMELINE.map((item, idx) => (
+            <Reveal key={item.year} delay={idx * 0.08}>
+              <article className={`edu-card glass-card ${item.current ? "is-current" : ""}`}>
+                <div className="edu-card-top">
+                  <span className="edu-step">{item.year}</span>
+                  <span className={`edu-period ${item.current ? "is-live" : ""}`}>
+                    {item.period}
+                  </span>
+                </div>
+
+                <div className="edu-level">
+                  <BookOpen size={13} aria-hidden="true" />
+                  <span>{item.level}</span>
+                </div>
+
+                <h3>{item.institution}</h3>
+                <p className="edu-focus">{item.focus}</p>
+                <p className="edu-desc">{item.description}</p>
+
+                <div className="edu-location">
+                  <MapPin size={12} aria-hidden="true" />
+                  <span>{item.location}</span>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
-
-
-      <div className="education-footer">
-
-        <span>LEARN / BUILD / EVOLVE</span>
-
-        <span>INFORMATION SCIENCE & ENGINEERING</span>
-
-      </div>
-
     </section>
   );
 }
-
-export default Education;

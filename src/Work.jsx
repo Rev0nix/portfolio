@@ -1,121 +1,221 @@
-import "./Work.css";
+import { useMemo, useState } from "react";
+import { ArrowUpRight, ExternalLink, Layers, X } from "lucide-react";
+import { GithubIcon } from "./components/BrandIcons";
+import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "./components/Reveal";
+import { PROJECTS, PROFILE } from "./data/portfolioData";
+import "./Work.css";
 
-function Work() {
-  const projects = [
-  {
-    number: "01",
-    title: "AETHRIX",
-    category: "FULL STACK / E-COMMERCE",
-    description:
-      "A multi-category e-commerce platform built with React, Node.js, Express and MongoDB.",
-    tech: "REACT · NODE.JS · EXPRESS · MONGODB",
-  },
+const FILTERS = ["All", "DevOps & Cloud", "Full-Stack", "Systems & Mobile", "AI & Civic"];
 
-  {
-    number: "02",
-    title: "AETHERLINK",
-    category: "DESKTOP / RUST / TAURI",
-    description:
-      "A desktop connectivity platform exploring USB, Bluetooth and Wi-Fi device interaction.",
-    tech: "RUST · TAURI · REACT",
-  },
+export default function Work() {
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [selectedProject, setSelectedProject] = useState(null);
 
-  {
-    number: "03",
-    title: "HEY RG",
-    category: "ANDROID / AI ASSISTANT",
-    description:
-      "An Android AI assistant focused on voice interaction, automation and intelligent mobile assistance.",
-    tech: "KOTLIN · JETPACK COMPOSE · AI",
-  },
-
-  {
-    number: "04",
-    title: "AGROSENTINEL",
-    category: "SMART AGRICULTURE",
-    description:
-      "A real-time irrigation and drought-warning system concept for smarter agricultural monitoring.",
-    tech: "REACT · DATA · IOT CONCEPT",
-  },
-
-  {
-    number: "05",
-    title: "BANGALORE PINCODE EXPLORER",
-    category: "WEB APPLICATION",
-    description:
-      "A full-stack application for exploring pincode and area information using a postal API.",
-    tech: "REACT · EXPRESS · REST API",
-  },
-];
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === "All") return PROJECTS;
+    return PROJECTS.filter((project) => project.filter === activeFilter);
+  }, [activeFilter]);
 
   return (
-    <section className="work-section" id="work">
+    <section className="section-shell work-section" id="work">
+      <div className="section-inner">
+        <div className="section-meta-bar">
+          <span className="meta-index">03 / SELECTED WORK</span>
+          <span>{String(PROJECTS.length).padStart(2, "0")} SHIPPED BUILDS</span>
+        </div>
 
-      <div className="work-header">
-        <span>SELECTED WORK / 2026</span>
-        <span>03 PROJECTS</span>
-      </div>
-
-      <Reveal>
-      <div className="work-title">
-        <div className="work-label">PROJECTS / EXPERIMENTS</div>
-
-        <h2>
-          SELECTED
-          <span>WORK</span>
-        </h2>
-
-        <p>
-          A collection of digital products, experiments and
-          interactive experiences built with technology and creativity.
-        </p>
-      </div>
-      </Reveal>
-
-      <div className="projects-list">
-
-        {projects.map((project, index) => (
-  <Reveal key={project.number} delay={index * 0.12}>
-    <article className="project-card">
-
-            <div className="project-number">
-              {project.number}
+        <Reveal>
+          <div className="work-top-row">
+            <div className="section-heading-group">
+              <span className="section-eyebrow">PROJECTS &amp; SYSTEMS</span>
+              <h2 className="section-title">
+                FEATURED <span className="accent-text">BUILDS.</span>
+              </h2>
+              <p className="section-subtitle">
+                Production-minded applications spanning AWS cloud security, DevOps automation,
+                cross-platform Rust/Kotlin bridges, civic mapping, and full-stack AI platforms.
+              </p>
             </div>
 
-            <div className="project-main">
+            <a
+              href={PROFILE.links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="work-github-pill"
+            >
+              <GithubIcon size={15} />
+              <span>All Repositories</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </Reveal>
 
-              <div className="project-category">
-                {project.category}
+        <div className="work-filters" role="tablist" aria-label="Filter projects by category">
+          {FILTERS.map((filter) => {
+            const count =
+              filter === "All"
+                ? PROJECTS.length
+                : PROJECTS.filter((p) => p.filter === filter).length;
+            return (
+              <button
+                key={filter}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === filter}
+                className={`filter-pill ${activeFilter === filter ? "is-active" : ""}`}
+                onClick={() => setActiveFilter(filter)}
+              >
+                <span>{filter}</span>
+                <span className="filter-count">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="projects-bento-grid">
+          {filteredProjects.map((project, index) => (
+            <Reveal key={project.number} delay={Math.min(index * 0.05, 0.25)}>
+              <article
+                className={`project-bento-card glass-card ${
+                  project.featured && activeFilter === "All" ? "is-featured" : ""
+                }`}
+              >
+                <div className="project-card-top">
+                  <div className="project-meta-badges">
+                    <span className="project-num">{project.number}</span>
+                    <span className="project-cat">{project.category}</span>
+                  </div>
+
+                  <div className="project-links-row">
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-icon-link is-live"
+                        aria-label={`${project.title} live demo`}
+                        title="Live Demo"
+                      >
+                        <ExternalLink size={14} />
+                      </a>
+                    )}
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-icon-link"
+                      aria-label={`${project.title} GitHub repository`}
+                      title="View Source on GitHub"
+                    >
+                      <GithubIcon size={14} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="project-card-body">
+                  <h3>{project.title}</h3>
+                  <p className="project-tagline">{project.tagline}</p>
+                  <p className="project-desc">{project.description}</p>
+                </div>
+
+                <div className="project-card-footer">
+                  <div className="project-tech-list">
+                    {project.tech.map((item) => (
+                      <span key={item} className="tech-chip">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="project-inspect-btn"
+                    onClick={() => setSelectedProject(project)}
+                  >
+                    <Layers size={13} aria-hidden="true" />
+                    <span>Inspect</span>
+                  </button>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            className="project-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+          >
+            <motion.div
+              className="project-modal glass-card"
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedProject.title}
+              initial={{ opacity: 0, scale: 0.95, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 14 }}
+              transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="modal-top">
+                <span className="project-cat">
+                  {selectedProject.number} · {selectedProject.category}
+                </span>
+                <button
+                  type="button"
+                  className="modal-close-btn"
+                  aria-label="Close project details"
+                  onClick={() => setSelectedProject(null)}
+                >
+                  <X size={18} />
+                </button>
               </div>
 
-              <h3>{project.title}</h3>
+              <h3>{selectedProject.title}</h3>
+              <p className="modal-tagline">{selectedProject.tagline}</p>
+              <p className="modal-desc">{selectedProject.description}</p>
 
-              <p>{project.description}</p>
-
-              <div className="project-tech">
-                {project.tech}
+              <div className="project-tech-list">
+                {selectedProject.tech.map((item) => (
+                  <span key={item} className="tech-chip">
+                    {item}
+                  </span>
+                ))}
               </div>
 
-            </div>
-
-            <div className="project-arrow">
-              ↗
-            </div>
-
-          </article>
-          </Reveal>
-        ))}
-
-      </div>
-
-      <div className="work-footer">
-        <span>MORE PROJECTS</span>
-        <span>SCROLL / EXPLORE ↓</span>
-      </div>
-
+              <div className="modal-actions">
+                <a
+                  href={selectedProject.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hero-btn-primary"
+                >
+                  <GithubIcon size={15} />
+                  <span>View Repository</span>
+                  <ArrowUpRight size={15} />
+                </a>
+                {selectedProject.live && (
+                  <a
+                    href={selectedProject.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hero-btn-secondary"
+                  >
+                    <ExternalLink size={15} />
+                    <span>Open Live App</span>
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
-
-export default Work;
